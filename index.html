@@ -55,6 +55,13 @@
       tag.async = true;
       tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
       document.head.append(tag);
+      // Count consented portal navigation only; never inspect learning data.
+      document.addEventListener('click', event => {
+        if (decision !== 'granted' || window[disableKey] || event.defaultPrevented) return;
+        const link = event.target?.closest?.('a[data-service="retainova"]');
+        if (link?.href !== 'https://shirutera.com/retainova/') return;
+        gtag('event', 'retainova_open', { transport_type: 'beacon' });
+      });
     }
 
     function renderPreference() {
@@ -63,7 +70,7 @@
         ? 'Google Analytics が有効です。設定はいつでも変更できます。'
         : decision === 'denied'
           ? 'アクセス解析を無効にしています。'
-          : 'Google Analytics で閲覧数や外部リンクのクリック数を集計します。';
+          : 'Google Analytics で閲覧数や学習ツール・外部リンクのクリック数を集計します。';
       enable.hidden = decision === 'granted';
       disable.hidden = decision === 'denied';
       disable.textContent = decision === 'granted' ? '許可を取り消す' : '許可しない';
