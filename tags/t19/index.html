@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin"><meta name="viewport" content="width=device-width, initial-scale=1"><title>英語 | シルテラ</title><meta name="description" content="英語に関する記事一覧。"><link rel="canonical" href="https://shirutera.com/tags/t19/"><link rel="icon" href="/favicon.svg"><style>.analytics-preferences[data-astro-cid-dxa4saqq]{margin-top:1rem}p[data-astro-cid-dxa4saqq]{margin:0 0 .5rem}button[data-astro-cid-dxa4saqq]{margin:0 .5rem .25rem 0;padding:.35rem .65rem;font:inherit;cursor:pointer}*{box-sizing:border-box}body{margin:0;color:#20332f;background:#f8faf7;font:16px/1.85 system-ui,sans-serif}header,footer{padding:1.2rem max(5vw,calc((100vw - 1000px)/2));background:#16483f;color:#fff}footer a{color:#fff}header a{color:#fff;text-decoration:none;font-size:1.4rem;font-weight:700}small{font-size:.75rem;margin-left:1rem}main{max-width:1000px;margin:auto;padding:3rem 5vw}h1{line-height:1.3;font-size:clamp(2rem,5vw,3.2rem)}h2{line-height:1.4}a{color:#17624f}a:focus-visible{outline:3px solid #dca33b;outline-offset:4px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}.card{background:#fff;border:1px solid #d6e1d9;border-radius:12px;padding:1.5rem}.eyebrow{color:#39695a;font-weight:700}
+</style></head><body><header><a href="/">Shirutera <small>知るを照らす場所</small></a></header><main> <p><a href="/education/">教育と学び</a> ／ <a href="/tags/">タグ一覧</a></p> <h1>英語</h1> <ul><li><a href="/articles/for-parent/eiken-chatgpt-success.html">AIと英会話を始めるとき、最初に伝えたい三つのお願い</a>（シルテラ）</li><li><a href="/articles/ailearning.html">ChatGPTと英語で話す。教材を作る側が考えたいこと</a>（シルテラ）</li></ul> </main><footer>Shirutera — 教育と学習の情報サイト<br><a href="/privacy/">プライバシーポリシー</a><section id="analytics-preferences" class="analytics-preferences" aria-label="アクセス解析の設定" hidden data-astro-cid-dxa4saqq> <p id="analytics-message" data-astro-cid-dxa4saqq></p> <button id="analytics-enable" type="button" data-astro-cid-dxa4saqq>アクセス解析を許可する</button> <button id="analytics-disable" type="button" data-astro-cid-dxa4saqq>許可しない</button> </section> <script>
+  (() => {
+    const measurementId = 'G-6KMB9LVSCJ';
+    const preferenceKey = 'shirutera-analytics-v1';
+    const disableKey = 'ga-disable-' + measurementId;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (window.location.origin !== 'https://shirutera.com' || !canonical) return;
+
+    const preferences = document.getElementById('analytics-preferences');
+    const message = document.getElementById('analytics-message');
+    const enable = document.getElementById('analytics-enable');
+    const disable = document.getElementById('analytics-disable');
+    let decision;
+    let loaded = false;
+    try {
+      decision = localStorage.getItem(preferenceKey);
+    } catch {
+      window[disableKey] = true;
+      return;
+    }
+
+    function loadAnalytics() {
+      if (loaded) return;
+      loaded = true;
+      window[disableKey] = false;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+
+      let referrerOrigin = '';
+      if (document.referrer) {
+        const referrer = new URL(document.referrer);
+        if (referrer.protocol === 'https:' || referrer.protocol === 'http:') {
+          referrerOrigin = referrer.origin + '/';
+        }
+      }
+
+      gtag('consent', 'default', {
+        analytics_storage: 'granted',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      gtag('js', new Date());
+      gtag('config', measurementId, {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        page_location: canonical.href,
+        page_referrer: referrerOrigin
+      });
+
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+      document.head.append(tag);
+      // Count consented portal navigation only; never inspect learning data.
+      document.addEventListener('click', event => {
+        if (decision !== 'granted' || window[disableKey] || event.defaultPrevented) return;
+        const link = event.target?.closest?.('a[data-service="retainova"]');
+        if (link?.href !== 'https://shirutera.com/retainova/') return;
+        gtag('event', 'retainova_open', { transport_type: 'beacon' });
+      });
+    }
+
+    function renderPreference() {
+      preferences.hidden = false;
+      message.textContent = decision === 'granted'
+        ? 'Google Analytics が有効です。設定はいつでも変更できます。'
+        : decision === 'denied'
+          ? 'アクセス解析を無効にしています。'
+          : 'Google Analytics で閲覧数や学習ツール・外部リンクのクリック数を集計します。';
+      enable.hidden = decision === 'granted';
+      disable.hidden = decision === 'denied';
+      disable.textContent = decision === 'granted' ? '許可を取り消す' : '許可しない';
+    }
+
+    function savePreference(next) {
+      try {
+        localStorage.setItem(preferenceKey, next);
+      } catch {
+        message.textContent = 'このブラウザーでは設定を保存できません。';
+        return false;
+      }
+      decision = next;
+      renderPreference();
+      return true;
+    }
+
+    window[disableKey] = decision !== 'granted';
+    renderPreference();
+    if (decision === 'granted') loadAnalytics();
+
+    enable.addEventListener('click', () => {
+      if (savePreference('granted')) {
+        loadAnalytics();
+        disable.focus();
+      }
+    });
+    disable.addEventListener('click', () => {
+      window[disableKey] = true;
+      for (const name of ['_ga', '_ga_' + measurementId.slice(2)]) {
+        document.cookie = name + '=; Max-Age=0; Path=/; Secure; SameSite=Lax';
+        document.cookie = name + '=; Max-Age=0; Path=/; Domain=shirutera.com; Secure; SameSite=Lax';
+      }
+      if (savePreference('denied') && loaded) {
+        window.location.reload();
+      } else if (decision === 'denied') {
+        enable.focus();
+      }
+    });
+  })();
+</script> </footer></body></html>
